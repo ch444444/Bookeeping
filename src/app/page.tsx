@@ -262,7 +262,7 @@ export default function Home() {
                     Client reviews
                   </a>
                 </div>
-                <ProAdvisorBadge scale={0.5} className="ml-auto shrink-0" />
+                <ProAdvisorBadge scale={0.5} className="ml-1 shrink-0" />
               </div>
               <p className="mt-5 text-base text-white/80 leading-snug max-w-lg">
                 Messy books kill clarity. I keep your books clean, your
