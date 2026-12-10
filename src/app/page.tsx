@@ -6,6 +6,7 @@ import Link from "next/link";
 import SectionWrapper from "@/components/SectionWrapper";
 import BookACallButton from "@/components/BookACallButton";
 import QuoteRequestModal from "@/components/QuoteRequestModal";
+import ProAdvisorBadge from "@/components/ProAdvisorBadge";
 import { fireContactClickConversion } from "@/lib/gtag";
 
 /** Small rounded-square icon used as each service card's badge. */
@@ -227,7 +228,7 @@ export default function Home() {
               // On mobile, show the hero at once instead of waiting for the JS fade-in.
               className="lg:col-span-3 max-md:opacity-100! max-md:transform-none!"
             >
-              <h1 className="max-[359px]:text-[1.85rem] text-4xl sm:text-5xl lg:text-[3rem] leading-[1.05] font-[family-name:var(--font-heading)] uppercase">
+              <h1 className="max-[374px]:text-[2rem] max-[359px]:text-[1.85rem] text-4xl sm:text-5xl lg:text-[3rem] leading-[1.05] font-[family-name:var(--font-heading)] uppercase">
                 <span className="block lg:whitespace-nowrap">
                   <span className="font-extrabold text-white">Your Books</span>{" "}
                   <span className="font-light text-white/90">Deserve Better</span>
@@ -250,7 +251,7 @@ export default function Home() {
                 />
                 <div className="leading-tight text-white">
                   <p className="font-bold">Vasili Kanakaris</p>
-                  <p className="text-sm text-white/80">QuickBooks Certified ProAdvisor</p>
+                  <p className="text-sm text-white/80">QuickBooks ProAdvisor</p>
                   <a
                     href="#testimonials"
                     className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/90 underline underline-offset-2"
@@ -258,9 +259,10 @@ export default function Home() {
                     <span className="tracking-tight text-amber-300 no-underline" aria-hidden="true">
                       ★★★★★
                     </span>
-                    Read client reviews
+                    Client reviews
                   </a>
                 </div>
+                <ProAdvisorBadge scale={0.5} className="ml-auto shrink-0" />
               </div>
               <p className="mt-5 text-base text-white/80 leading-snug max-w-lg">
                 Messy books kill clarity. I keep your books clean, your
@@ -278,7 +280,7 @@ export default function Home() {
                 </BookACallButton>
                 <Link
                   href="/contact"
-                  className="flex items-center gap-3 bg-primary-dark text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:shadow-lg hover:-translate-y-0.5 transition-all max-md:justify-center max-md:gap-2 max-md:px-5 max-md:bg-white max-md:text-text-dark max-md:shadow-md"
+                  className="flex items-center gap-3 bg-primary-dark text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:shadow-lg hover:-translate-y-0.5 transition-all max-md:justify-center max-md:gap-2 max-md:px-5 max-[374px]:px-4 max-[374px]:text-[13px] max-[374px]:tracking-wide max-md:bg-white max-md:text-text-dark max-md:shadow-md"
                 >
                   <svg className="w-5 h-5 max-md:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
