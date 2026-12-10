@@ -149,8 +149,8 @@ export default function ContactPage() {
       {/* Hero banner */}
       <section className="mt-[72px] lg:mt-[88px]">
         <div
-          className="relative h-48 sm:h-56 lg:h-64 bg-cover bg-center"
-          style={{ backgroundImage: "url('/services-hero.png')" }}
+          // Phones get a 16 KB copy of the banner; md+ keeps the original file.
+          className="relative h-48 sm:h-56 lg:h-64 bg-cover bg-center bg-[url('/mobile/services-hero.webp')] md:bg-[url('/services-hero.png')]"
         >
           <div className="absolute inset-0 bg-black/35" />
           <div className="relative h-full flex items-end justify-center pb-8 sm:pb-10 lg:pb-12">

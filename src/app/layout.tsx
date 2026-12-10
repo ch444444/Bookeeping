@@ -11,7 +11,11 @@ import { CLARITY_PROJECT_ID } from "@/lib/clarity";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.northshorebookkeeping.com"),
-  title: "North Shore Bookkeeping | Professional Bookkeeping Services",
+  // The home page keeps the default; each route's layout.tsx sets its own title.
+  title: {
+    default: "North Shore Bookkeeping | Professional Bookkeeping Services",
+    template: "%s | North Shore Bookkeeping",
+  },
   description:
     "Expert bookkeeping services for small businesses. Monthly bookkeeping, cleanup, catch-up, and consulting. Book a free call today.",
   verification: {

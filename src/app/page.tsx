@@ -214,30 +214,60 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative bg-primary-light pt-28 pb-3 lg:pt-32 lg:pb-4 overflow-hidden">
+      {/* Mobile (under md) gets its own tighter flow: trust row, both CTAs above
+          the fold, no big photo. Every mobile-only style uses max-md: or
+          md:hidden so the md+ layout is unchanged. */}
+      <section className="relative bg-primary-light pt-28 pb-8 md:pb-3 lg:pt-32 lg:pb-4 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-8 items-center">
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
-              className="lg:col-span-3"
+              // On mobile, show the hero at once instead of waiting for the JS fade-in.
+              className="lg:col-span-3 max-md:opacity-100! max-md:transform-none!"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-[3rem] leading-[1.05] font-[family-name:var(--font-heading)] uppercase">
+              <h1 className="max-[359px]:text-[1.85rem] text-4xl sm:text-5xl lg:text-[3rem] leading-[1.05] font-[family-name:var(--font-heading)] uppercase">
                 <span className="block lg:whitespace-nowrap">
                   <span className="font-extrabold text-white">Your Books</span>{" "}
                   <span className="font-light text-white/90">Deserve Better</span>
                 </span>
-                <span className="block font-light text-white/90">
-                  — And So Do You
+                {/* Mobile drops the dash and keeps the line whole */}
+                <span className="block font-light text-white/90 max-md:whitespace-nowrap">
+                  <span className="max-md:hidden">— </span>And So Do You
                 </span>
               </h1>
+              {/* Mobile trust row: stands in for the large photo and signature */}
+              <div className="mt-5 flex items-center gap-3 md:hidden">
+                <img
+                  src="/mobile/vasili.webp"
+                  alt="Vasili Kanakaris"
+                  width={56}
+                  height={56}
+                  // lazy: browsers skip lazy images that are hidden, so desktop never fetches it
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-full object-cover object-top ring-2 ring-white/40"
+                />
+                <div className="leading-tight text-white">
+                  <p className="font-bold">Vasili Kanakaris</p>
+                  <p className="text-sm text-white/80">QuickBooks Certified ProAdvisor</p>
+                  <a
+                    href="#testimonials"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/90 underline underline-offset-2"
+                  >
+                    <span className="tracking-tight text-amber-300 no-underline" aria-hidden="true">
+                      ★★★★★
+                    </span>
+                    Read client reviews
+                  </a>
+                </div>
+              </div>
               <p className="mt-5 text-base text-white/80 leading-snug max-w-lg">
                 Messy books kill clarity. I keep your books clean, your
                 financials accurate, and your stress level low — with real
                 communication from someone who actually responds.
               </p>
-              <div className="mt-7 flex flex-col items-start gap-3">
+              <div className="mt-7 flex flex-col items-start gap-3 max-md:mt-6 max-md:items-stretch">
                 <BookACallButton
                   className="hidden md:flex items-center gap-3 bg-white text-text-dark px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:shadow-lg hover:-translate-y-0.5 transition-all"
                 >
@@ -248,13 +278,24 @@ export default function Home() {
                 </BookACallButton>
                 <Link
                   href="/contact"
-                  className="flex items-center gap-3 bg-primary-dark text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                  className="flex items-center gap-3 bg-primary-dark text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:shadow-lg hover:-translate-y-0.5 transition-all max-md:justify-center max-md:gap-2 max-md:px-5 max-md:bg-white max-md:text-text-dark max-md:shadow-md"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 max-md:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
                   Schedule a Free Consultation
                 </Link>
+                {/* Mobile: second, thumb-sized call button (Call is the most-tapped element on mobile) */}
+                <a
+                  href="tel:+18473051323"
+                  onClick={() => fireContactClickConversion("phone")}
+                  className="md:hidden flex items-center justify-center gap-3 rounded-full border-2 border-white/70 px-8 py-[14px] text-sm font-bold uppercase tracking-wider text-white active:scale-[0.98] transition-transform"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  Call (847) 305-1323
+                </a>
               </div>
             </motion.div>
 
@@ -262,7 +303,7 @@ export default function Home() {
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="lg:col-span-2 flex flex-col items-center"
+              className="lg:col-span-2 hidden md:flex flex-col items-center"
             >
               {/* Photo with rounded rectangle + teal accent */}
               <div className="relative">
@@ -275,12 +316,17 @@ export default function Home() {
                   />
                 </div>
               </div>
-              {/* Signature */}
-              <img
-                src="/signature.png"
-                alt="Vasili Kanakaris"
-                className="mt-3 h-24 lg:h-28 w-72 lg:w-80 object-contain invert mix-blend-screen self-center translate-x-4 lg:translate-x-6"
-              />
+              {/* Signature. This column is hidden on mobile, but browsers still
+                  download hidden images, so the 2 MB original is only requested
+                  at md+ and everything else gets the 30 KB copy. */}
+              <picture className="contents">
+                <source media="(min-width: 768px)" srcSet="/signature.png" />
+                <img
+                  src="/mobile/signature.webp"
+                  alt="Vasili Kanakaris"
+                  className="mt-3 h-24 lg:h-28 w-72 lg:w-80 object-contain invert mix-blend-screen self-center translate-x-4 lg:translate-x-6"
+                />
+              </picture>
             </motion.div>
           </div>
         </div>
